@@ -36,7 +36,7 @@ npm run seed
 
 This repository includes a [`render.yaml`](./render.yaml) Blueprint for one-click deployment as a single Node.js Web Service (Express serves both the `/api/*` endpoints and the compiled React `dist/` frontend):
 
-- **Build Command:** `npm install && npm run build`
+- **Build Command:** `npm install --include=dev && npm run build`
 - **Start Command:** `npm start`
 - **Health Check Path:** `/api/health`
 - **Environment Variables:**
