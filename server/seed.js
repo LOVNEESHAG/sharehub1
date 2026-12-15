@@ -1,9 +1,12 @@
 import bcrypt from 'bcryptjs';
+import { fileURLToPath } from 'url';
+import path from 'path';
 import db from './db.js';
 
-console.log('Seeding ShareHub database with high-resolution photography & B2B SaaS metadata...');
+export function seedDatabase() {
+  console.log('Seeding ShareHub database with high-resolution photography & B2B SaaS metadata...');
 
-db.transaction(() => {
+  db.transaction(() => {
   // Clear tables in reverse dependency order
   db.prepare('DELETE FROM checklists').run();
   db.prepare('DELETE FROM need_offers').run();
@@ -256,4 +259,19 @@ db.transaction(() => {
   `).run(uPriya);
 
   console.log('Seed data inserted successfully!');
-})();
+  })();
+}
+
+export function seedIfEmpty() {
+  const row = db.prepare('SELECT COUNT(*) AS count FROM users').get();
+  if (!row || row.count === 0) {
+    seedDatabase();
+  }
+}
+
+const isMainModule =
+  process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (isMainModule) {
+  seedDatabase();
+}

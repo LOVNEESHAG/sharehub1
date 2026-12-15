@@ -1,4 +1,5 @@
-const API_BASE = '';
+const rawBase = (import.meta.env.VITE_API_URL || '').trim();
+const API_BASE = rawBase.replace(/\/+$/, '');
 
 class ApiError extends Error {
   constructor(message, status, data) {

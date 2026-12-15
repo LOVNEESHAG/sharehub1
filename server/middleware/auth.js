@@ -1,6 +1,6 @@
 import jwt from 'jsonwebtoken';
 
-export const JWT_SECRET = 'sharehub_secret_key_2024';
+export const JWT_SECRET = process.env.JWT_SECRET || 'sharehub_secret_key_2024';
 
 export function generateToken(user) {
   return jwt.sign(

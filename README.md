@@ -32,6 +32,21 @@ npm run seed
 
 ---
 
+## ☁️ Deploying to Render
+
+This repository includes a [`render.yaml`](./render.yaml) Blueprint for one-click deployment as a single Node.js Web Service (Express serves both the `/api/*` endpoints and the compiled React `dist/` frontend):
+
+- **Build Command:** `npm install && npm run build`
+- **Start Command:** `npm start`
+- **Health Check Path:** `/api/health`
+- **Environment Variables:**
+  - `NODE_VERSION`: `22.14.0` (required for built-in `node:sqlite`)
+  - `JWT_SECRET`: auto-generated secret
+  - `DB_PATH` *(optional)*: e.g. `/var/data/sharehub.db` if using a Render Persistent Disk
+  - `VITE_API_URL` *(optional)*: only needed if hosting the frontend separately on a Static Site; leave unset for same-origin single-service hosting.
+
+---
+
 ## 🔑 Pre-seeded Demo Accounts
 
 All accounts use the password: **`Test1234`**
